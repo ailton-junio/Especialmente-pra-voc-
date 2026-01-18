@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Nayrielle 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #1b1f3b, #0b0d1a);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.hidden { display: none; }
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 18px;
+  max-width: 600px;
+  line-height: 1.8;
+  opacity: 0;
+}
+
+button {
+  margin-top: 30px;
+  padding: 14px 34px;
+  font-size: 17px;
+  border-radius: 30px;
+  border: none;
+  background: white;
+  color: #1b1f3b;
+  cursor: pointer;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  opacity: 0.7;
+}
+
+.heart {
+  font-size: 80px;
+  animation: pulse 2s infinite;
+  margin: 20px 0;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="screen1">
+  <h1>Oi, Nayrielle…</h1>
+  <p id="p1">Antes de tudo, respira um pouquinho.</p>
+  <button onclick="next()">Continua 💫</button>
+</div>
+
+<div class="container hidden" id="screen2">
+  <p id="p2">
+    Eu nunca fui muito bom com palavras…<br><br>
+    mas por você, eu tento.<br><br>
+    Você mudou meu jeito de ver o mundo.<br>
+    Você me fez sentir em casa.
+  </p>
+</div>
+
+<div class="container hidden" id="screen3">
+  <div class="heart">❤️</div>
+  <h1>Eu te amo, Nayrielle</h1>
+  <p>Hoje, amanhã e em todos os meus “sempre”.</p>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/20/audio_88c1e5a2c4.mp3">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+
+function next() {
+  document.getElementById("screen1").classList.add("hidden");
+  document.getElementById("screen2").classList.remove("hidden");
+  music.volume = 0.4;
+  music.play();
+  fadeText("p2");
+  setTimeout(() => {
+    document.getElementById("screen2").classList.add("hidden");
+    document.getElementById("screen3").classList.remove("hidden");
+  }, 9000);
+}
+
+function fadeText(id) {
+  const el = document.getElementById(id);
+  el.style.transition = "opacity 4s";
+  el.style.opacity = 1;
+}
+
+// estrelas
+for (let i = 0; i < 120; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
